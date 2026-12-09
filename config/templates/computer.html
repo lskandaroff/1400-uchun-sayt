@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMPUTERS | Tech Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #101827;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .header-btn {
+            background: #0ea5e9;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(120deg, #101827, #1e3a5f);
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero img {
+            width: 45%;
+            border-radius: 20px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: #0ea5e9;
+            padding: 15px 30px;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* CATEGORIES */
+
+        .categories {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category {
+            background: white;
+            padding: 30px 15px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px #00000008;
+            transition: .3s;
+        }
+
+        .category:hover {
+            transform: translateY(-7px);
+            color: #0284c7;
+        }
+
+        .category .icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .category h3 {
+            font-size: 18px;
+        }
+
+        /* PRODUCTS */
+
+        .products {
+            padding: 65px 8%;
+            background: white;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .product-header h2 {
+            font-size: 32px;
+        }
+
+        .search {
+            padding: 13px 18px;
+            border: 1px solid #dce2eb;
+            border-radius: 8px;
+            width: 260px;
+            outline: none;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .product-card {
+            border: 1px solid #e5eaf1;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: .3s;
+            position: relative;
+            background: white;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px #00000012;
+        }
+
+        .product-image {
+            height: 220px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .discount {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #ef4444;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            min-height: 42px;
+        }
+
+        .rating {
+            color: #f59e0b;
+            margin: 12px 0;
+        }
+
+        .price {
+            font-size: 21px;
+            font-weight: bold;
+            color: #0284c7;
+        }
+
+        .old-price {
+            color: #94a3b8;
+            text-decoration: line-through;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .buy-btn {
+            display: block;
+            text-align: center;
+            background: #101827;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            margin-top: 18px;
+            border-radius: 7px;
+            transition: .3s;
+        }
+
+        .buy-btn:hover {
+            background: #0284c7;
+        }
+
+        /* BANNER */
+
+        .banner {
+            margin: 65px 8%;
+            padding: 55px;
+            background: linear-gradient(120deg, #0284c7, #1e40af);
+            border-radius: 18px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .banner h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .banner p {
+            color: #dbeafe;
+        }
+
+        .banner a {
+            background: white;
+            color: #0284c7;
+            padding: 13px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #101827;
+            color: #94a3b8;
+            padding: 50px 8% 25px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 35px;
+        }
+
+        footer h3 {
+            color: white;
+            margin-bottom: 18px;
+        }
+
+        footer p {
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        footer a {
+            display: block;
+            color: #94a3b8;
+            text-decoration: none;
+            margin-bottom: 12px;
+        }
+
+        .copyright {
+            border-top: 1px solid #334155;
+            padding-top: 22px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1000px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .category-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .hero img {
+                width: 100%;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 35px 20px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">TECH<span>STORE.</span></div>
+
+    <nav>
+        <a href="#">Bosh sahifa</a>
+        <a href="#categories">Kategoriyalar</a>
+        <a href="#products">Mahsulotlar</a>
+        <a href="#contact">Aloqa</a>
+    </nav>
+
+    <a href="#products" class="header-btn">🛒 Xarid qilish</a>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+        <h1>Texnologiyalar <span>olamiga</span> xush kelibsiz!</h1>
+
+        <p>
+            Eng so'nggi noutbuklar, kompyuterlar va aksessuarlar.
+            Sifatli mahsulotlar, qulay narxlar va ishonchli xizmat.
+        </p>
+
+        <a href="#products" class="hero-btn">Mahsulotlarni ko'rish →</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853"
+         alt="Laptop">
+
+</section>
+
+
+<!-- CATEGORIES -->
+
+<section class="categories" id="categories">
+
+    <h2 class="title">Kategoriyalar</h2>
+
+    <div class="category-list">
+
+        <div class="category">
+            <div class="icon">💻</div>
+            <h3>Noutbuklar</h3>
+        </div>
+
+        <div class="category">
+            <div class="icon">🖥️</div>
+            <h3>Kompyuterlar</h3>
+        </div>
+
+        <div class="category">
+            <div class="icon">🎮</div>
+            <h3>Gaming</h3>
+        </div>
+
+        <div class="category">
+            <div class="icon">⌨️</div>
+            <h3>Aksessuarlar</h3>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PRODUCTS -->
+
+<section class="products" id="products">
+
+    <div class="product-header">
+        <h2>Top mahsulotlar</h2>
+
+        <input type="text" class="search"
+               placeholder="Mahsulot qidirish...">
+    </div>
+
+    <div class="product-grid">
+
+        <!-- PRODUCT 1 -->
+
+        <div class="product-card">
+            <span class="discount">-15%</span>
+
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853"
+                     alt="Laptop">
+            </div>
+
+            <div class="product-info">
+                <h3>HP Pavilion 15</h3>
+
+                <p class="description">
+                    Intel Core i5, 16GB RAM, 512GB SSD
+                </p>
+
+                <div class="rating">★★★★★</div>
+
+                <div class="price">7 500 000 so'm</div>
+                <div class="old-price">8 800 000 so'm</div>
+
+                <a href="#" class="buy-btn">Sotib olish</a>
+            </div>
+        </div>
+
+
+        <!-- PRODUCT 2 -->
+
+        <div class="product-card">
+            <span class="discount">-10%</span>
+
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1587831990711-23ca6441447b"
+                     alt="Desktop PC">
+            </div>
+
+            <div class="product-info">
+                <h3>Gaming PC</h3>
+
+                <p class="description">
+                    Core i7, RTX 4060, 32GB RAM
+                </p>
+
+                <div class="rating">★★★★★</div>
+
+                <div class="price">12 000 000 so'm</div>
+                <div class="old-price">13 500 000 so'm</div>
+
+                <a href="#" class="buy-btn">Sotib olish</a>
+            </div>
+        </div>
+
+
+        <!-- PRODUCT 3 -->
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf"
+                     alt="Monitor">
+            </div>
+
+            <div class="product-info">
+                <h3>Samsung Monitor</h3>
+
+                <p class="description">
+                    27 inch, Full HD, 144Hz
+                </p>
+
+                <div class="rating">★★★★☆</div>
+
+                <div class="price">2 800 000 so'm</div>
+
+                <a href="#" class="buy-btn">Sotib olish</a>
+            </div>
+        </div>
+
+
+        <!-- PRODUCT 4 -->
+
+        <div class="product-card">
+            <span class="discount">-20%</span>
+
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed"
+                     alt="Laptop">
+            </div>
+
+            <div class="product-info">
+                <h3>Lenovo ThinkPad</h3>
+
+                <p class="description">
+                    Core i5, 8GB RAM, 256GB SSD
+                </p>
+
+                <div class="rating">★★★★★</div>
+
+                <div class="price">5 200 000 so'm</div>
+                <div class="old-price">6 500 000 so'm</div>
+
+                <a href="#" class="buy-btn">Sotib olish</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BANNER -->
+
+<section class="banner">
+
+    <div>
+        <h2>Yangi texnologiyalar sizni kutmoqda!</h2>
+        <p>O'zingizga mos kompyuterni bugun tanlang.</p>
+    </div>
+
+    <a href="#products">Xarid qilish →</a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+    <div class="footer-content">
+
+        <div>
+            <h3>TECHSTORE.</h3>
+            <p>
+                Sizning ishonchli texnologiya do'koningiz.
+                Sifat va ishonch bizning ustuvorligimiz.
+            </p>
+        </div>
+
+        <div>
+            <h3>Tezkor havolalar</h3>
+            <a href="#">Bosh sahifa</a>
+            <a href="#categories">Kategoriyalar</a>
+            <a href="#products">Mahsulotlar</a>
+        </div>
+
+        <div>
+            <h3>Aloqa</h3>
+            <p>Telefon: +998 90 123 45 67</p>
+            <p>Email: info@techstore.uz</p>
+            <p>Manzil: Toshkent, O'zbekiston</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 TECHSTORE. Barcha huquqlar himoyalangan.
+    </div>
+
+</footer>
+
+</body>
+</html>
